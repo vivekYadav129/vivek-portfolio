@@ -1,3 +1,4 @@
+import { BookOpenText, Layers, ChartLine, ListChecks } from 'lucide-react';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink, X } from 'lucide-react';
@@ -130,9 +131,11 @@ const Projects = () => {
                   
                   {/* Project Abstract Visual */}
                   <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center transition-transform duration-700 group-hover:scale-105">
-                    <span className="text-6xl font-bold text-white/10 mb-4">{project.title.split(' ')[0]}</span>
-                    <div className="w-24 h-1 bg-primary/30 rounded-full mb-4"></div>
-                    <div className="w-16 h-1 bg-white/10 rounded-full"></div>
+                    {[BookOpenText, Layers, ChartLine, ListChecks].map((Icon, i) =>
+                      i === index && <Icon key={i} size={68} strokeWidth={1.3} className="text-white mb-5" />
+                    )}
+                    <span className="text-xl sm:text-3xl font-semibold text-white">{project.title}</span>
+                    <span className="mt-3 text-sm font-mono text-white/80">{project.techStack.slice(0, 3).join(' · ')}</span>
                   </div>
                 </div>
               </motion.div>

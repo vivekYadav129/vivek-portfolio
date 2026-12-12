@@ -9,9 +9,7 @@ const Contact = () => {
   const [status, setStatus] = useState('');
   const [copiedEmail, setCopiedEmail] = useState(false);
 
-  const contactEmail = portfolioData.contact.email === "contact@example.com" 
-    ? "vivek.yadav.dev@outlook.com" // or fallback professional display email
-    : portfolioData.contact.email;
+  const contactEmail = portfolioData.contact.email;
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(contactEmail);
@@ -29,12 +27,10 @@ const Contact = () => {
       setStatus('error');
       return;
     }
-    setStatus('sending');
-    setTimeout(() => {
-      setStatus('success');
-      setFormData({ name: '', email: '', message: '' });
-      setTimeout(() => setStatus(''), 4000);
-    }, 1500);
+    const subject = encodeURIComponent('Portfolio enquiry from ' + formData.name);
+    const body = encodeURIComponent(formData.message + '\n\n' + formData.name + '\n' + formData.email);
+    setStatus('draft');
+    window.location.href = 'mailto:' + contactEmail + '?subject=' + subject + '&body=' + body;
   };
 
   return (
@@ -218,29 +214,18 @@ const Contact = () => {
                 </div>
               )}
 
-              {status === 'success' && (
+              {status === 'draft' && (
                 <div className="p-3 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-lg text-xs font-mono flex items-center gap-2">
                   <Check size={16} />
-                  <span>Message transmitted successfully! I will reply shortly.</span>
+                  <span>Send the draft in your email app. If it didn’t open, email {contactEmail} directly.</span>
                 </div>
               )}
 
               <button
                 type="submit"
-                disabled={status === 'sending'}
                 className="w-full py-4 bg-gradient-to-r from-primary to-cyan-600 hover:from-primary/90 hover:to-cyan-500 text-white rounded-xl font-semibold flex items-center justify-center gap-2 shadow-lg shadow-primary/20 transition-all duration-300 hover:scale-[1.01] disabled:opacity-50"
               >
-                {status === 'sending' ? (
-                  <span className="flex items-center gap-2">
-                    <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
-                    Transmitting Message...
-                  </span>
-                ) : (
-                  <>
-                    <Send size={18} />
-                    <span>Send Message</span>
-                  </>
-                )}
+                <Send size={18} /> Open email draft
               </button>
             </form>
           </motion.div>

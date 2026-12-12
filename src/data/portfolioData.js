@@ -5,7 +5,7 @@ export const portfolioData = {
     description: "I build scalable web applications, REST APIs, and practical software solutions using Java, Spring Boot, React, and modern web technologies.",
     resumePath: "/resume/Vivek-Kumar-Yadav-Resume.pdf",
     githubUrl: "https://github.com/vivekYadav129",
-    linkedinUrl: "https://linkedin.com/in/", 
+    linkedinUrl: "https://linkedin.com/in/vivekyadav129/",
   },
   about: {
     title: "About Me",
@@ -14,17 +14,28 @@ export const portfolioData = {
   skills: {
     frontend: ["HTML5", "CSS3", "JavaScript", "React.js", "Vite", "Tailwind CSS", "Bootstrap"],
     backend: ["Java", "Spring Boot", "REST APIs", "JWT", "Authentication & Authorization"],
-    database: ["MySQL", "MongoDB"],
+    database: ["PostgreSQL", "pgvector", "MySQL", "MongoDB"],
     tools: ["Git", "GitHub", "Postman", "Maven", "IntelliJ IDEA", "VS Code"],
     core: ["Data Structures & Algorithms", "Object-Oriented Programming", "SQL", "API Development"]
   },
   projects: [
     {
+      id: 4,
+      title: "Cognivault AI",
+      preview: "/demo0.jpg",
+      description: "Ask questions about a document and check each answer against the source. I built the Spring Boot API to split files into passages, retrieve relevant text with pgvector and return answers with citations.",
+      techStack: ["Java", "Spring Boot", "PostgreSQL", "pgvector", "React", "RAG", "Gemini", "OpenAI"],
+      features: ["PDF, DOCX and TXT uploads", "Quiz generation", "Semantic search with document embeddings and cosine similarity", "64 automated tests passed in the development environment", "100 benchmark questions, including 20 with no answer in the documents"],
+      githubUrl: "https://github.com/vivekYadav129/Cognivault-AI",
+      liveUrl: "https://frontend-five-dun-34.vercel.app/"
+    },
+    {
       id: 1,
-      title: "Matty – AI-Powered Study Platform",
-      description: "An AI-powered study platform designed to help students manage learning resources, notes, analytics, and AI-assisted study activities.",
-      techStack: ["React.js", "Spring Boot", "MongoDB", "JWT", "REST APIs", "AI API integration"],
-      features: ["User authentication", "Role-based access control", "Notes management", "Analytics dashboard", "AI-powered study assistant", "REST API architecture"],
+      title: "Matty Design Studio",
+      preview: "/demo1.jpg",
+      description: "A browser-based editor for creating and saving designs. I connected a React canvas to Spring Boot APIs for user accounts, image uploads and design storage.",
+      techStack: ["React", "Spring Boot", "MongoDB", "JWT", "Cloudinary"],
+      features: ["Canvas editing", "Cloudinary image uploads", "Save and reopen designs", "Role-based access"],
       githubUrl: "https://github.com/vivekYadav129/Matty",
       liveUrl: "https://matty-design-tau.vercel.app/",
       image: "/projects/matty.jpg"
@@ -45,7 +56,7 @@ export const portfolioData = {
       description: "A full-stack task management application designed to manage tasks through a React frontend and Spring Boot backend.",
       techStack: ["React", "Spring Boot", "REST API", "Java", "Database"],
       features: ["Task creation", "Task updates", "Task deletion", "REST API integration", "Frontend/backend communication"],
-      githubUrl: "https://github.com/vivekYadav129",
+      githubUrl: "",
       liveUrl: "",
       image: "/projects/task.jpg"
     }
@@ -86,6 +97,6 @@ export const portfolioData = {
     "Technical certifications"
   ],
   contact: {
-    email: "contact@example.com", // Placeholder
+    email: "v8004282@gmail.com",
   }
 };

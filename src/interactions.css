@@ -1,0 +1,221 @@
+a.browser {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  text-decoration: none;
+}
+.viewTag {
+  display: none;
+}
+a:focus-visible,
+summary:focus-visible,
+button:focus-visible {
+  outline: 3px solid #87abda;
+  outline-offset: 4px;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  nav a,
+  footer a,
+  dialog a {
+    position: relative;
+    text-decoration: none;
+  }
+  nav a::after,
+  footer a::after,
+  dialog a::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -4px;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.32s;
+  }
+  nav a:hover::after,
+  footer a:hover::after,
+  dialog a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  dialog a {
+    transition: translate 0.28s;
+    width: max-content;
+    max-width: 100%;
+  }
+  dialog a:hover {
+    translate: 10px;
+  }
+  .toggle,
+  .actions a,
+  footer a:last-child {
+    translate: var(--dx, 0px) var(--dy, 0px);
+    transition:
+      translate 0.25s ease-out,
+      transform 0.3s,
+      background 0.3s,
+      color 0.3s;
+  }
+  .toggle svg,
+  .actions svg,
+  .profile svg,
+  .icons svg {
+    transition: transform 0.33s cubic-bezier(0.2, 0.8, 0.2, 1.4);
+  }
+  .toggle:hover svg {
+    transform: rotate(90deg);
+  }
+  .toggle:hover,
+  .actions a:hover,
+  .links a:hover {
+    background: #cee785;
+    color: #22251b;
+  }
+  .actions a:hover svg {
+    transform: translateY(3px);
+    color: inherit;
+  }
+  .intro img,
+  #about img {
+    transition:
+      filter 0.5s,
+      scale 0.5s;
+  }
+  .intro img:hover,
+  #about img:hover {
+    filter: grayscale(0);
+    scale: 1.025;
+  }
+  .grid > *,
+  .timeline > div,
+  .school,
+  .browser {
+    --tone: var(--accent, #cce98d);
+    position: relative;
+    transition:
+      transform 0.35s,
+      box-shadow 0.35s,
+      border-color 0.35s;
+  }
+  #skills .grid > :nth-child(3n + 2) {
+    --tone: #efbe65;
+  }
+  #skills .grid > :nth-child(3n) {
+    --tone: #83dfd5;
+  }
+  .grid > *,
+  .school {
+    overflow: hidden;
+  }
+  .grid > *::after,
+  .timeline > div::after,
+  .school::after,
+  .browser::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      240px circle at var(--px, 80%) var(--py, 20%),
+      color-mix(in srgb, var(--tone) 18%, transparent),
+      transparent
+    );
+    opacity: 0;
+    transition: opacity 0.32s;
+  }
+  :is(.grid > *, .timeline > div, .school, .browser):hover::after {
+    opacity: 1;
+  }
+  :is(#skills .grid > *, .timeline > div, .school, .browser):hover {
+    border-color: var(--tone);
+    box-shadow: 0 18px 35px #0005;
+    transform: translateY(-6px);
+  }
+  .icons span {
+    transition:
+      transform 0.3s,
+      box-shadow 0.3s,
+      background 0.3s;
+  }
+  .icons span:hover {
+    transform: translateY(-7px);
+    box-shadow:
+      0 9px 18px #0006,
+      inset 0 0 0 1px var(--tone);
+    background: #191b18;
+  }
+  .icons span:hover svg,
+  .profile:hover div:first-child svg:first-child {
+    transform: scale(1.2) rotate(-6deg);
+  }
+  .profile:hover div:last-child svg {
+    transform: translate(4px, -4px);
+  }
+  .row h3,
+  .row b,
+  article strong,
+  article h3,
+  summary {
+    transition:
+      color 0.35s,
+      translate 0.35s;
+  }
+  .row:hover h3,
+  summary:hover {
+    translate: 9px;
+    color: #d4ee96;
+  }
+  .row:hover b,
+  article:has(.browser:hover) :is(strong, h3) {
+    color: #cfe78e;
+  }
+  .screen {
+    transition: filter 0.4s;
+  }
+  .browser .art {
+    transition: scale 0.6s;
+    transform-origin: center;
+  }
+  .browser:hover .art {
+    scale: 1.05;
+  }
+  .browser:hover .screen {
+    filter: brightness(1.15);
+  }
+  .viewTag {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 14px 7px 7px;
+    border-radius: 9px;
+    background: #d7ec99;
+    color: #20231a;
+    box-shadow: 0 5px 24px #0006;
+    z-index: 2;
+    pointer-events: none;
+    font-size: 16px;
+    font-weight: 650;
+    translate: var(--tagX, 20px) var(--tagY, 20px);
+    scale: 0.4;
+    opacity: 0;
+    transition:
+      translate 0.14s ease-out,
+      scale 0.25s,
+      opacity 0.2s;
+  }
+  .viewTag span {
+    padding: 4px 7px;
+    background: #25291f;
+    color: #fff;
+    border-radius: 5px;
+  }
+  .browser:hover .viewTag {
+    opacity: 1;
+    scale: 1;
+  }
+}

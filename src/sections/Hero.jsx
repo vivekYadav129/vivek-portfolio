@@ -68,7 +68,7 @@ const Hero = () => {
               transition={{ duration: 0.5, ease: "easeOut" }}
               className="px-4 py-1.5 bg-primary/10 text-primary border border-primary/20 rounded-full text-xs font-mono mb-6 inline-block"
             >
-              System.out.println("Hello World");
+              Open to Java roles · 2027 graduate
             </motion.div>
             
             <motion.h1
@@ -95,7 +95,7 @@ const Hero = () => {
               transition={{ duration: 0.5, delay: 0.3 }}
               className="text-gray-400 text-lg max-w-xl mb-10 leading-relaxed"
             >
-              I build modern web applications, scalable APIs, and practical software solutions using Java, Spring Boot, React, and modern technologies.
+              I build Java APIs and React applications. My latest work, Cognivault AI, helps readers find answers inside their documents and verify the sources.
             </motion.p>
             
             <motion.div
