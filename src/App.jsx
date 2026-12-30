@@ -488,14 +488,12 @@ export default function App() {
         <section id="experience">
           <h2>Work experience</h2>
           <div className="timeline">
-            {[1, 0, 2].map((i) => (
-              <div key={i}>
-                <small>
-                  {["Mar – May 2026", "Sep – Oct 2026", "Indian Railways"][i]}
-                </small>
-                <h3>{i === 2 ? "Industrial Intern" : experience[i].role}</h3>
-                <b>{experience[i].company}</b>
-                <p>{experience[i].description}</p>
+            {experience.map((exp) => (
+              <div key={exp.id}>
+                <small>{exp.duration} · {exp.location}</small>
+                <h3>{exp.role}</h3>
+                <b>{exp.company}</b>
+                <p>{exp.description}</p>
               </div>
             ))}
           </div>

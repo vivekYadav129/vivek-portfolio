@@ -10,14 +10,9 @@ const Achievements = () => {
       desc: "Successfully built production React & REST API components in an enterprise setting."
     },
     {
-      title: "Java Backend Development Internship",
-      issuer: "Sysslan IT Solutions",
-      desc: "Developed Spring Boot microservices, security layers, and relational DB integration."
-    },
-    {
       title: "Industrial Training — BLW Indian Railways",
       issuer: "Banaras Locomotive Works",
-      desc: "Acquired real-world understanding of large-scale engineering infrastructure & systems."
+      desc: "Analyzed Locomotive Technical Software (LTS) workflows and documented industrial software processes."
     },
     {
       title: "Technical Certifications & Problem Solving",

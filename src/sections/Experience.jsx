@@ -6,41 +6,7 @@ import { Briefcase, Calendar, MapPin, ChevronRight, Sparkles } from 'lucide-reac
 const Experience = () => {
   const [activeExp, setActiveExp] = useState(null);
 
-  // Extend data with contextual tech tags while preserving original content
-  const experienceData = [
-    {
-      ...portfolioData.experience[0],
-      duration: "Sep 2026 - Oct 2026",
-      location: "India (Remote/Onsite)",
-      tags: ["React.js", "Java", "REST APIs", "Node.js", "MongoDB", "Full Stack"],
-      highlights: [
-        "Architected responsive full-stack features using React and REST APIs.",
-        "Optimized backend queries and database schemas for seamless performance.",
-        "Collaborated on production web deployments and agile sprint workflows."
-      ]
-    },
-    {
-      ...portfolioData.experience[1],
-      duration: "March 2026 – May 2026",
-      location: "India",
-      tags: ["Java", "Spring Boot", "REST APIs", "MySQL", "JWT", "Microservices"],
-      highlights: [
-        "Developed enterprise backend microservices with Spring Boot.",
-        "Implemented secure JWT authentication and role-based access control.",
-        "Designed relational database schemas and optimized RESTful endpoints."
-      ]
-    },
-    {
-      ...portfolioData.experience[2],
-      duration: "Jun 2025 – Jul 2025",
-      location: "Varanasi, UP",
-      tags: ["Industrial Engineering", "Operations", "Systems Engineering", "Automation"],
-      highlights: [
-        "Studied locomotive manufacturing workflows and industrial control systems.",
-        "Observed automated production lines and safety infrastructure."
-      ]
-    }
-  ];
+  const experienceData = portfolioData.experience;
 
   return (
     <section id="experience" className="py-28 relative">

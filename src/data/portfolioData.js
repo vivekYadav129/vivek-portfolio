@@ -66,19 +66,27 @@ export const portfolioData = {
       id: 1,
       role: "Full Stack Development Intern",
       company: "GNCIPL – Global Next Consulting India Private Limited",
-      description: "Worked on full-stack web development using React and backend/API development. Integrated databases and contributed to building practical web applications."
-    },
-    {
-      id: 2,
-      role: "Java Developer Intern",
-      company: "Sysslan IT Solutions",
-      description: "Engaged in Java development focusing on backend architecture with Spring Boot. Developed and integrated REST APIs while following professional software development practices."
+      duration: "Mar – May 2026",
+      location: "Remote",
+      description: "Developed Java backend modules, integrated REST APIs with reusable React components, and used Git and GitHub for version control.",
+      tags: ["Java", "React.js", "REST APIs", "Git", "GitHub"],
+      highlights: [
+        "Developed backend modules using object-oriented programming principles.",
+        "Built reusable React components connected to backend services."
+      ]
     },
     {
       id: 3,
-      role: "Industrial Internship / Exposure",
+      role: "Software Intern",
       company: "Banaras Locomotive Works (BLW), Indian Railways",
-      description: "Gained valuable industrial exposure and practical understanding of large-scale engineering operations."
+      duration: "Jun – Jul 2025",
+      location: "Varanasi, Uttar Pradesh",
+      description: "Analyzed Locomotive Technical Software (LTS) workflows and documented industrial software processes to understand how enterprise applications support locomotive manufacturing.",
+      tags: ["Locomotive Technical Software", "Workflow Analysis", "Technical Documentation"],
+      highlights: [
+        "Analyzed Locomotive Technical Software (LTS) workflows.",
+        "Documented industrial software workflows and technical processes."
+      ]
     }
   ],
   education: [
@@ -92,7 +100,6 @@ export const portfolioData = {
   ],
   achievements: [
     "Full Stack Web Development Internship",
-    "Java Development Internship",
     "Industrial Internship - BLW",
     "Technical certifications"
   ],
