@@ -6,13 +6,7 @@ import {
   SiX,
 } from "react-icons/si";
 import "./interactions.css";
-import { useRef, useEffect } from "react";
-import {
-  motion,
-  useScroll,
-  useTransform,
-  useReducedMotion,
-} from "framer-motion";
+import { useRef, useEffect, useState } from "react";
 import {
   BrainCircuit,
   Files,
@@ -79,7 +73,25 @@ const aiSkills = [
     "Machine learning",
     ["scikit-learn", SiScikitlearn, "#ffad64"],
     ["Random forest", Trees, "#9bdfaa"],
-    ["Logistic regression", ChartSpline, "#87ceff"],
+    ["XGBoost", ChartSpline, "#87ceff"],
+  ],
+  [
+    "NLP & Text Matching",
+    ["TF-IDF", Files, "#d7adff"],
+    ["N-grams", Network, "#85acff"],
+    ["Cosine similarity", Search, "#fed375"],
+  ],
+  [
+    "MLOps & Model Serving",
+    ["MLflow", ChartSpline, "#77dec5"],
+    ["FastAPI", Network, "#85acff"],
+    ["Streamlit", ChartSpline, "#ffad64"],
+  ],
+  [
+    "Model evaluation",
+    ["Group CV", Trees, "#9bdfaa"],
+    ["RMSE / MAE", ChartSpline, "#fed375"],
+    ["Optuna", Search, "#d7adff"],
   ],
 ];
 const skills = [
@@ -146,7 +158,7 @@ const profiles = [
     "vivekYadav129",
     "Project repositories",
     "#e5e5df",
-    "Explore my implementations of document retrieval in Cognivault AI, canvas editing in Matty and model evaluation in QuantEdge ML.",
+    "Explore document retrieval in Cognivault AI, full-stack apps, predictive maintenance in PredictIQ AI and NLP matching in HireMatch AI.",
   ],
   [
     "LinkedIn",
@@ -155,7 +167,7 @@ const profiles = [
     "vivekyadav129",
     "Open to work",
     "#76baff",
-    "I’m a 2027 B.Tech IT candidate with Java and full-stack internship experience. Connect with me about Spring Boot, API development and graduate engineering roles.",
+    "I’m a 2027 B.Tech IT candidate with Java and full-stack internship experience. Connect with me about Spring Boot, API development, AI/ML projects and graduate engineering roles.",
   ],
   [
     "X (Twitter)",
@@ -176,98 +188,62 @@ const profiles = [
     "I practice timed programming in Java. I use input constraints to choose an algorithm and test boundary cases before submitting.",
   ],
 ];
-const projects = [
-  ...data.projects.slice(0, 2),
-  {
-    title: "QuantEdge ML",
-    description:
-      "I used scikit-learn to compare logistic regression and random forest models on historical stock data. I backtested the trading signals against a buy-and-hold baseline. The dashboard shows returns alongside risk.",
-    techStack: ["Python", "Streamlit", "scikit-learn"],
-    features: [
-      "RSI and moving averages",
-      "Backtesting",
-      "Sharpe ratio and maximum drawdown",
-    ],
-    githubUrl: hero.githubUrl + "/-Quant-ML",
-  },
-  data.projects[2],
-];
+const projects = data.projects.filter((project) => project.categories && (project.liveUrl || project.githubUrl));
+const filters = ["All projects", "Backend & Web", "AI / ML", "Generative AI"];
+
 function Actions() {
   return (
     <div className="actions">
       <a href={"mailto:" + contact.email}>Get in touch</a>
       <a href={hero.resumePath} download="Vivek-Kumar-Yadav-Resume.pdf">
-        <Download size={16} /> Résumé
+        <Download size={16} /> Java / Backend résumé
       </a>
     </div>
   );
 }
-function Work({ item, i }) {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-  const y = useTransform(scrollYProgress, [0.2, 0.8], ["0%", "-32%"]);
-  const reduce = useReducedMotion();
+
+function ProjectPreview({ item }) {
+  if (item.preview) {
+    return <img src={item.preview} loading="lazy" alt={item.title + " application screenshot"} />;
+  }
+  if (item.visual === "rul") {
+    return (
+      <div className="benchmark-preview">
+        <small>NASA C-MAPSS FD001 · last-cycle RMSE</small>
+        <div className="benchmark-row"><span>Ridge</span><div><i style={{ width: "85.65%" }} /></div><b>17.13</b></div>
+        <div className="benchmark-row"><span>XGBoost</span><div><i style={{ width: "82.55%" }} /></div><b>16.51</b></div>
+        <small>Cycles · lower is better · 100 held-out engines</small>
+      </div>
+    );
+  }
   return (
-    <article ref={ref}>
-      <strong>0{i + 1}.</strong>
-      <div>
-        <a
-          className="browser"
-          href={item.liveUrl || item.githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={
-            "Open " + item.title + (item.liveUrl ? " demo" : " source code")
-          }
-        >
-          <span className="viewTag" aria-hidden="true">
-            <span>↗</span> {item.liveUrl ? "View" : "Code"}
-          </span>
-          <small>● ● ●　 /　 {item.title}</small>
-          <div className="screen">
-            <motion.div style={{ y: reduce ? 0 : y }} className={"art art" + i}>
-              {item.preview ? (
-                <img src={item.preview} alt={item.title + " homepage"} />
-              ) : (
-                <>
-                  <b>{item.title}</b>
-                  <svg viewBox="0 0 400 110" aria-hidden="true">
-                    {Array.from({ length: 50 }, (_, k) => (
-                      <rect
-                        key={k}
-                        x={k * 8}
-                        y={95 - k - 17 * Math.sin(k / 3)}
-                        width="5"
-                        height={15 + k + 17 * Math.sin(k / 3)}
-                        fill="currentColor"
-                      />
-                    ))}
-                  </svg>
-                  <small>Illustrative preview</small>
-                </>
-              )}
-            </motion.div>
-          </div>
-        </a>
+    <div className="feature-preview">
+      <small>Project highlights</small>
+      <div>{item.features.slice(0, 3).map((feature) => <span key={feature}>{feature}</span>)}</div>
+    </div>
+  );
+}
+
+function Work({ item }) {
+  return (
+    <article className="project-card">
+      <a className="browser project-preview" href={item.liveUrl || item.githubUrl} target="_blank" rel="noopener noreferrer"
+        aria-label={"Open " + item.title + (item.liveUrl ? " demo" : " source code")}>
+        <span className="viewTag" aria-hidden="true"><span>↗</span> {item.liveUrl ? "View" : "Code"}</span>
+        <small>{item.title} · {item.preview ? "Screenshot" : item.visual ? "Benchmark" : "Overview"}</small>
+        <div className="screen"><ProjectPreview item={item} /></div>
+      </a>
+      <div className="project-content">
+        <div className="project-categories">{item.categories.map((c) => <span key={c}>{c}</span>)}</div>
         <h3>{item.title}</h3>
         <p>{item.description}</p>
-        <small>{item.techStack.join(" · ")}</small>
-        <details>
-          <summary>Project details</summary>
-          <ul>
-            {item.features.map((f) => (
-              <li key={f}>{f}</li>
-            ))}
-          </ul>
-        </details>
+        {item.metrics && <div className="project-metrics">{item.metrics.map((m) => <div key={m.label}><b>{m.value}</b><small>{m.label}</small></div>)}</div>}
+        <div className="project-tech">{item.techStack.map((tech) => <span key={tech}>{tech}</span>)}</div>
+        {item.attribution && <p className="project-attribution"><a href={item.attribution.url} target="_blank" rel="noopener noreferrer">{item.attribution.label} ↗</a></p>}
+        <details><summary>Project details</summary><ul>{item.features.map((f) => <li key={f}>{f}</li>)}</ul></details>
         <div className="links">
-          {item.liveUrl && <a href={item.liveUrl}>Live demo ↗</a>}
-          {item.githubUrl && (
-            <a href={item.githubUrl}>Project repositories ↗</a>
-          )}
+          {item.liveUrl && <a href={item.liveUrl} target="_blank" rel="noopener noreferrer">Live demo ↗</a>}
+          <a href={item.githubUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         </div>
       </div>
     </article>
@@ -275,6 +251,8 @@ function Work({ item, i }) {
 }
 export default function App() {
   const menu = useRef(null);
+  const [projectFilter, setProjectFilter] = useState(filters[0]);
+  const visibleProjects = projectFilter === filters[0] ? projects : projects.filter((p) => p.categories.includes(projectFilter));
   useEffect(() => {
     const fine = matchMedia(
       "(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)",
@@ -313,7 +291,7 @@ export default function App() {
         el.removeEventListener("pointerleave", reset);
       }
     };
-  }, []);
+  }, [projectFilter]);
   const links = sections.map((s) => (
     <a
       key={s}
@@ -350,7 +328,7 @@ export default function App() {
             VIVEK<sup>©</sup>
           </b>
           <small>
-            Java backend developer
+            Java backend · AI/ML
             <br />
             Kanpur, India
           </small>
@@ -364,8 +342,7 @@ export default function App() {
           <div>
             <ArrowDownRight size={38} strokeWidth={1} />
             <p>
-              I’m Vivek Kumar Yadav. I build Java APIs and React apps that help
-              people search documents, create designs and explore data.
+              I’m Vivek Kumar Yadav, a software developer building Java APIs, React applications and Python AI/ML projects. I focus on tested, practical software.
             </p>
             <Actions />
           </div>
@@ -382,8 +359,7 @@ export default function App() {
           <div className="serviceIntro">
             <small>✳ Services</small>
             <p>
-              I build Java APIs, React applications and AI tools that let
-              readers check the source behind an answer.
+              I build Java APIs, React applications and machine learning tools, with an emphasis on reliable model evaluation and deployment.
             </p>
           </div>
           <div className="serviceStack">
@@ -417,6 +393,12 @@ export default function App() {
                   "Cited answers with Gemini or OpenAI",
                 ],
                 "✺",
+              ],
+              [
+                "Machine learning & NLP",
+                "PredictIQ AI explores remaining useful life predictions, while HireMatch AI compares résumés and job descriptions with explainable text matching.",
+                ["Feature engineering and grouped cross-validation", "TF-IDF and cosine similarity", "FastAPI and Streamlit model serving"],
+                "✷",
               ],
             ].map(([title, body, items, symbol], i) => (
               <div className="service" key={title} style={{ "--step": i }}>
@@ -475,10 +457,12 @@ export default function App() {
                     similarity in PostgreSQL.
                   </p>
                 )}
+                {s === "NLP & Text Matching" && <p><b>HireMatch AI</b> uses word and character TF-IDF to explain lexical matching and skill gaps.</p>}
+                {s === "MLOps & Model Serving" && <p><b>PredictIQ AI</b> logs training experiments and serves model predictions; HireMatch exposes a FastAPI analysis endpoint.</p>}
+                {s === "Model evaluation" && <p>Compare baselines using explicit evaluation protocols, held-out data and appropriate error metrics.</p>}
                 {s === "Machine learning" && (
                   <p>
-                    <b>QuantEdge ML</b> compares two classifiers to estimate
-                    whether the next trading day’s closing price will be higher.
+                    <b>PredictIQ AI</b> compares regression models on simulated engine data; QuantEdge ML explores time-series classification.
                   </p>
                 )}
               </div>
@@ -512,14 +496,16 @@ export default function App() {
         </section>
         <div className="ticker" aria-hidden="true">
           {[1, 2, 3, 4].map((i) => (
-            <span key={i}>Java Developer ✦ Full Stack Developer ✦ </span>
+            <span key={i}>Java Developer ✦ Full Stack Developer ✦ AI & Machine Learning ✦ </span>
           ))}
         </div>
         <section id="projects">
-          <h2>Selected works / (04)</h2>
-          {projects.map((item, i) => (
-            <Work key={item.title} item={item} i={i} />
-          ))}
+          <h2>Selected projects</h2>
+          <div className="project-filter" role="group" aria-label="Filter projects">
+            {filters.map((filter) => <button type="button" key={filter} aria-pressed={projectFilter === filter} onClick={() => setProjectFilter(filter)}>{filter}</button>)}
+          </div>
+          <p className="project-count" aria-live="polite">{visibleProjects.length} {visibleProjects.length === 1 ? "project" : "projects"}</p>
+          <div className="project-grid">{visibleProjects.map((item) => <Work key={item.id} item={item} />)}</div>
         </section>
         <section id="profiles">
           <small>✦ Contest practice &amp; social</small>
@@ -576,8 +562,7 @@ export default function App() {
               couldn’t answer.
             </p>
             <p>
-              I’m looking for a Java backend or full-stack role where I can
-              build APIs, write tests and learn through code reviews.
+              I’m looking for Java backend, full-stack and AI/ML opportunities where I can develop APIs, evaluate models, write tests and learn through code reviews.
             </p>
           </div>
         </section>

@@ -806,3 +806,44 @@ footer {
   }
 }
 @media (max-width: 480px) and (min-height: 621px) and (prefers-reduced-motion: no-preference) { .service { min-height: max(410px, 52svh); } }
+
+/* Featured project filters and cards, aligned with the existing palette. */
+.project-filter { display: flex; flex-wrap: wrap; gap: 10px; }
+.project-filter button { width: auto; height: auto; padding: 11px 18px; border-radius: 30px; display: inline-flex; border: 1px solid #ffffff24; color: #efefe7; font: inherit; font-size: .85rem; background: #292a27; transition: background .2s, color .2s; }
+.project-filter button:hover, .project-filter button[aria-pressed="true"] { background: #d5e598; color: #24251c; border-color: #d5e598; }
+.project-filter button:focus-visible, .project-card a:focus-visible, .actions a:focus-visible { outline: 3px solid #8de0ce; outline-offset: 4px; }
+.project-count { margin: 12px 0 24px; font-size: .85rem; }
+.project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.project-grid .project-card { display: flex; flex-direction: column; gap: 0; padding: 14px; border: 1px solid #ffffff20; border-radius: 20px; background: #292a27; min-width: 0; }
+.project-preview { display: block; position: relative; padding: 10px; }
+.project-preview .screen { display: flex; align-items: stretch; justify-content: center; aspect-ratio: 16 / 9; }
+.project-preview .screen img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.project-content { padding: 20px 10px 10px; display: flex; flex: 1; flex-direction: column; gap: 12px; min-width: 0; }
+.project-content h3 { font-size: clamp(27px, 3.3vw, 48px); }
+.project-content p { margin: 0; max-width: none; }
+.project-categories, .project-tech { display: flex; gap: 7px; flex-wrap: wrap; }
+.project-categories span, .project-tech span { padding: 5px 9px; border-radius: 6px; font-size: .75rem; line-height: 1.3; background: #383b31; color: #d5e598; }
+.project-tech span { background: #22231f; color: #dadcd2; }
+.project-metrics { display: flex; gap: 10px; flex-wrap: wrap; }
+.project-metrics > div { flex: 1; min-width: 115px; padding: 12px; background: #242622; border: 1px solid #ffffff16; border-radius: 10px; }
+.project-metrics b { font-size: 1.55rem; color: #d5e598; display: block; }
+.project-metrics small { color: #c1c3bb; display: block; font-size: .68rem; line-height: 1.3; text-transform: none; }
+.project-attribution { font-size: .78rem; }
+.project-attribution a { text-decoration: underline; text-underline-offset: 3px; }
+.project-content details { padding: 0; }
+.project-content ul { margin: 10px 0; padding-left: 20px; }
+.project-content .links { margin-top: auto; flex-wrap: wrap; }
+.benchmark-preview, .feature-preview { display: flex; flex-direction: column; justify-content: center; width: 100%; padding: clamp(12px, 3vw, 30px); gap: 14px; color: #e0e9dd; background: linear-gradient(135deg, #172b2a, #263d30); }
+.benchmark-preview small, .feature-preview small { text-align: left; margin: 0; color: #c9e9c5; font-size: clamp(.57rem, 1vw, .76rem); }
+.benchmark-row { display: grid; grid-template-columns: 66px 1fr 44px; gap: 8px; align-items: center; font-size: .75rem; font-variant-numeric: tabular-nums; }
+.benchmark-row > div { height: 12px; background: #ffffff1c; border-radius: 4px; }
+.benchmark-row i { display: block; height: 100%; border-radius: 4px; background: #8de0ce; }
+.benchmark-row:nth-of-type(2) i { background: #d5e598; }
+.feature-preview { background: linear-gradient(135deg, #24263c, #35334b); }
+.feature-preview > div { display: grid; gap: 8px; }
+.feature-preview span { font-size: clamp(.7rem, 1.2vw, 1rem); padding: 7px 10px; border: 1px solid #ffffff20; border-radius: 6px; }
+@media (max-width: 850px) { .project-grid { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .project-grid .project-card { padding: 8px; } .project-content { padding-inline: 8px; } .benchmark-preview, .feature-preview { gap: 8px; padding: 10px; } .project-filter button { padding: 9px 12px; } .actions a { font-size: .68rem; } }
+
+/* Keep the fourth service's sticky stack spacing consistent. */
+@media (min-height: 621px) and (prefers-reduced-motion: no-preference) { .service { margin-bottom: calc((4 - var(--step)) * var(--band)); } }
