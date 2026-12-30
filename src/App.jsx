@@ -198,6 +198,9 @@ function Actions() {
       <a href={hero.resumePath} download="Vivek-Kumar-Yadav-Resume.pdf">
         <Download size={16} /> Java / Backend résumé
       </a>
+      <a href={hero.mlResumePath} download="Vivek-Kumar-Yadav-AI-ML-Resume.pdf">
+        <Download size={16} /> AI / ML résumé
+      </a>
     </div>
   );
 }

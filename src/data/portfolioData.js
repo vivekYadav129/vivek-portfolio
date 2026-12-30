@@ -4,6 +4,7 @@ export const portfolioData = {
     role: "Software Developer | Java Backend & AI/ML",
     description: "I build Java APIs, full-stack React applications, and Python ML/NLP tools with a focus on testing, evaluation and deployment.",
     resumePath: "/resume/Vivek-Kumar-Yadav-Resume.pdf",
+    mlResumePath: "/resume/Vivek-Kumar-Yadav-AI-ML-Resume.pdf",
     githubUrl: "https://github.com/vivekYadav129",
     linkedinUrl: "https://linkedin.com/in/vivekyadav129/",
   },
