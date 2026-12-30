@@ -814,7 +814,7 @@ footer {
 .project-filter button:focus-visible, .project-card a:focus-visible, .actions a:focus-visible { outline: 3px solid #8de0ce; outline-offset: 4px; }
 .project-count { margin: 12px 0 24px; font-size: .85rem; }
 .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-.project-grid .project-card { display: flex; flex-direction: column; gap: 0; padding: 14px; border: 1px solid #ffffff20; border-radius: 20px; background: #292a27; min-width: 0; }
+.project-grid .project-card { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 14px; border: 1px solid #ffffff20; border-radius: 20px; background: #292a27; min-width: 0; }
 .project-preview { display: block; position: relative; padding: 10px; }
 .project-preview .screen { display: flex; align-items: stretch; justify-content: center; aspect-ratio: 16 / 9; }
 .project-preview .screen img { width: 100%; height: 100%; object-fit: contain; display: block; }
